@@ -1,0 +1,546 @@
+{
+  "request": {
+    "subject": "Computer Science",
+    "topic": "Python Loops",
+    "level": "Beginner",
+    "objectives": "Understand how for and while loops work\nWrite simple loops",
+    "style": "Clear, with simple analogies",
+    "sections": [
+      "introduction",
+      "study_notes",
+      "definitions",
+      "concept_explanations",
+      "step_by_step",
+      "mcqs",
+      "descriptive_questions",
+      "examples",
+      "revision_points"
+    ],
+    "num_mcq": 5,
+    "num_desc": 3
+  },
+  "mode": "Gemini API",
+  "rows": [
+    {
+      "Prompt": "Prompt 1 - Basic",
+      "Status": "OK",
+      "Checks": "26/26 structural checks passed",
+      "Approx words": 1539,
+      "Seconds": 119.7,
+      "Failures": ""
+    },
+    {
+      "Prompt": "Prompt 2 - Structured",
+      "Status": "OK",
+      "Checks": "26/26 structural checks passed",
+      "Approx words": 1419,
+      "Seconds": 111.8,
+      "Failures": ""
+    },
+    {
+      "Prompt": "Prompt 3 - Advanced Personalised",
+      "Status": "OK",
+      "Checks": "26/26 structural checks passed",
+      "Approx words": 1766,
+      "Seconds": 74.5,
+      "Failures": ""
+    }
+  ],
+  "outputs": {
+    "basic": {
+      "introduction": "Loops are fundamental programming constructs that allow you to execute a specific block of code repeatedly. Instead of manually writing repetitive code, loops automate tasks by running continuously until a specified condition is fulfilled or by traversing through each element of a sequence. In Python, the two primary types of loops are the 'for' loop and the 'while' loop. Mastering loops is crucial for any beginner because they form the backbone of data processing, automation, and algorithm design. Understanding how to manage iterations and control the flow of execution ensures your code is efficient, maintainable, and free of logical errors like infinite execution.",
+      "study_notes": [
+        {
+          "heading": "The for Loop",
+          "content": "A 'for' loop in Python is used for iterating over a sequence (such as a list, tuple, dictionary, set, or string). It executes a block of code once for each item present in the sequence. It is best utilized when the number of iterations is known before entering the loop."
+        },
+        {
+          "heading": "The while Loop",
+          "content": "A 'while' loop executes a block of statements as long as a given boolean condition remains True. The condition is evaluated before each iteration. It is typically employed when the exact number of iterations is not known in advance and depends on dynamic runtime conditions."
+        },
+        {
+          "heading": "Loop Control Statements",
+          "content": "Python provides statements to alter the normal execution flow of loops: 'break' terminates the loop entirely, 'continue' skips the current iteration and proceeds to the next, and 'pass' acts as a null operation or placeholder where code is syntactically required."
+        },
+        {
+          "heading": "The Loop else Clause",
+          "content": "Python uniquely supports an optional 'else' block with both 'for' and 'while' loops. The 'else' block executes only when the loop completes all its iterations naturally, without being interrupted by a 'break' statement."
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Loop",
+          "definition": "A programming construct that repeats a block of instructions until a specified condition is met or all elements in a sequence are processed."
+        },
+        {
+          "term": "Iteration",
+          "definition": "A single execution of the block of code inside a loop."
+        },
+        {
+          "term": "Infinite Loop",
+          "definition": "A loop that continues executing endlessly because its terminating condition is never satisfied or remains True indefinitely."
+        },
+        {
+          "term": "range() Function",
+          "definition": "A built-in Python function that generates an immutable sequence of numbers within a specified start, stop, and step range."
+        },
+        {
+          "term": "break Statement",
+          "definition": "A control statement that immediately terminates the execution of the nearest enclosing loop."
+        },
+        {
+          "term": "continue Statement",
+          "definition": "A control statement that skips the rest of the current iteration and jumps directly to the beginning of the next cycle."
+        }
+      ],
+      "concept_explanations": [
+        {
+          "concept": "Definite vs. Indefinite Iteration",
+          "explanation": "Definite iteration refers to a loop where the number of cycles is predetermined before the loop starts, typically handled by 'for' loops iterating over collections or ranges. Indefinite iteration refers to a loop that continues until an event or condition changes, implemented using 'while' loops where the exact number of iterations cannot be predicted beforehand."
+        },
+        {
+          "concept": "The range() Function Anatomy",
+          "explanation": "The range() function accepts up to three integer arguments: start, stop, and step. 'start' specifies the starting number (default is 0), 'stop' is the upper boundary which is excluded from the result, and 'step' specifies the increment amount between each number (default is 1). For example, range(1, 10, 2) produces 1, 3, 5, 7, and 9."
+        },
+        {
+          "concept": "Loop Else Semantics",
+          "explanation": "Unlike an 'if-else' construct where one branch runs exclusively, a loop's 'else' block acts as a completion handler. It executes immediately after the loop condition becomes False or the iterable is exhausted, but it is skipped if the loop is exited prematurely via a 'break' statement."
+        }
+      ],
+      "examples": [
+        {
+          "title": "Iterating Over a List with for",
+          "description": "fruits = ['apple', 'banana', 'cherry']\nfor fruit in fruits:\n    print(f'I like {fruit}')\n\n# Output:\n# I like apple\n# I like banana\n# I like cherry"
+        },
+        {
+          "title": "Counting Down with while",
+          "description": "count = 3\nwhile count > 0:\n    print(count)\n    count -= 1\nprint('Liftoff!')\n\n# Output:\n# 3\n# 2\n# 1\n# Liftoff!"
+        },
+        {
+          "title": "Using break and continue",
+          "description": "for num in range(1, 6):\n    if num == 2:\n        continue  # Skips printing 2\n    if num == 5:\n        break     # Stops loop before printing 5\n    print(num)\n\n# Output:\n# 1\n# 3\n# 4"
+        }
+      ],
+      "step_by_step": [
+        {
+          "title": "Trace of a while Loop Execution",
+          "steps": [
+            "Initialize loop counter variable: set x = 1.",
+            "Evaluate loop condition: check if x <= 3. Since 1 <= 3 is True, proceed inside the loop body.",
+            "Execute loop body: print x (outputs 1), then increment x by 1 (x becomes 2).",
+            "Re-evaluate loop condition: check if 2 <= 3. It is True, so run the body: print 2, increment x to 3.",
+            "Re-evaluate loop condition: check if 3 <= 3. It is True, so run the body: print 3, increment x to 4.",
+            "Final condition evaluation: check if 4 <= 3. The condition evaluates to False.",
+            "Loop terminates: program execution advances to any statements following the while loop block."
+          ]
+        }
+      ],
+      "mcqs": [
+        {
+          "question": "What sequence of numbers does range(1, 5) generate?",
+          "options": [
+            "1, 2, 3, 4, 5",
+            "1, 2, 3, 4",
+            "0, 1, 2, 3, 4",
+            "2, 3, 4, 5"
+          ],
+          "correct_option": "B",
+          "explanation": "In Python, range(start, stop) includes the start value but stops one step before reaching the stop value. Thus, range(1, 5) produces 1, 2, 3, and 4."
+        },
+        {
+          "question": "Which statement terminates the execution of a loop immediately?",
+          "options": [
+            "continue",
+            "pass",
+            "break",
+            "exit"
+          ],
+          "correct_option": "C",
+          "explanation": "The 'break' statement immediately terminates the loop in which it resides and transfers execution to the statement right after the loop."
+        },
+        {
+          "question": "What will happen if the condition of a while loop never becomes False?",
+          "options": [
+            "A SyntaxError will be raised before execution",
+            "The loop will execute indefinitely (infinite loop)",
+            "The Python interpreter will automatically exit after 100 cycles",
+            "The loop will silently convert to a for loop"
+          ],
+          "correct_option": "B",
+          "explanation": "A while loop continues as long as its condition evaluates to True. If the condition never changes to False, the loop runs infinitely until interrupted."
+        },
+        {
+          "question": "When does the 'else' block attached to a Python loop execute?",
+          "options": [
+            "Only when the loop encounters a break statement",
+            "When the loop exits naturally without hitting a break",
+            "Before the loop begins its first iteration",
+            "Only when an exception or error is raised inside the loop"
+          ],
+          "correct_option": "B",
+          "explanation": "A loop's 'else' suite runs only after the iterable is exhausted or the while condition turns False, provided the loop was not aborted by a 'break'."
+        },
+        {
+          "question": "What is the output of: for i in range(0, 6, 2): print(i, end=' ')?",
+          "options": [
+            "0 1 2 3 4 5",
+            "0 2 4 6",
+            "0 2 4",
+            "2 4 6"
+          ],
+          "correct_option": "C",
+          "explanation": "The range begins at 0 and increments by 2 up to, but not including, 6. The generated values are 0, 2, and 4."
+        }
+      ],
+      "descriptive_questions": [
+        {
+          "question": "What is the primary difference between a for loop and a while loop in Python, and when should you use each?",
+          "answer": "A 'for' loop is designed for definite iteration, meaning it steps through an existing iterable or a known number of steps (such as lists, tuples, or range()). It should be used when the quantity of items or repetitions is known ahead of time. In contrast, a 'while' loop is used for indefinite iteration, meaning it repeats code based solely on a condition being True. A 'while' loop is best when you cannot determine beforehand how many times the loop will run, such as waiting for specific user input or reading a stream until an end-of-file signal."
+        },
+        {
+          "question": "How do the 'break' and 'continue' statements alter loop execution? Provide an example scenario for each.",
+          "answer": "The 'break' statement stops the loop entirely, skipping any remaining iterations and jumping to the next line of code outside the loop. A common scenario is searching for an item in a list; once the item is found, 'break' prevents unnecessary checks. The 'continue' statement stops only the current iteration, skipping any code below it within that cycle, and jumps straight to the next iteration. A typical scenario is data filtering, such as skipping negative numbers while processing a list of positive integers."
+        },
+        {
+          "question": "Explain what an infinite loop is, how it occurs, and describe methods to avoid creating one.",
+          "answer": "An infinite loop is a loop that runs continuously without ever stopping because its test condition never becomes False. It usually happens in 'while' loops when the programmer forgets to update the control variable inside the loop body, or when the terminating condition is mathematically impossible to reach. To avoid infinite loops: 1) Ensure every 'while' loop contains logic that modifies the variables tested in the condition; 2) Double-check comparison operators (e.g., '>' vs '<'); 3) Implement guard clauses or safety counters with a 'break' statement to forcibly exit if a maximum iteration count is exceeded."
+        }
+      ],
+      "revision_points": [
+        "Python has two fundamental loop structures: 'for' (sequence iteration) and 'while' (condition-based iteration).",
+        "The range(start, stop, step) function generates numbers starting at 'start', stopping before 'stop', changing by 'step'.",
+        "The 'break' keyword immediately terminates the enclosing loop.",
+        "The 'continue' keyword skips the rest of the current iteration and starts the next.",
+        "The 'pass' keyword serves as a syntactic placeholder that performs no action.",
+        "The 'else' block associated with a loop executes only if the loop finishes without encountering a 'break'.",
+        "Always update your condition variable inside a 'while' loop to prevent unintended infinite loops."
+      ]
+    },
+    "structured": {
+      "introduction": "In programming, we often need to repeat a specific task multiple times. Imagine writing a program to print a greeting one hundred times. Typing the print instruction one hundred times would be tiring and prone to mistakes. This is where loops come in. In Python, loops are control structures that automatically repeat a block of code as long as a certain condition is met or until a sequence of items is completely processed. Python provides two primary types of loops: the 'for' loop and the 'while' loop. Mastering loops is a foundational skill in Computer Science that allows you to automate repetitive tasks efficiently and cleanly.",
+      "study_notes": [
+        {
+          "heading": "Introduction to Loops",
+          "content": "A loop is a programming tool that repeats a block of code. Instead of copying and pasting code, a loop tells the computer to run the same lines again and again. This saves time, reduces errors, and keeps code short and readable."
+        },
+        {
+          "heading": "The 'for' Loop in Python",
+          "content": "The 'for' loop in Python is used to iterate over a sequence, such as a list of numbers or characters in a word. It processes each item one by one from the beginning to the end. It is best used when you know in advance how many times you want the code to repeat."
+        },
+        {
+          "heading": "The 'while' Loop in Python",
+          "content": "The 'while' loop continues running as long as a given condition evaluates to True. It checks the condition before every repetition. If the condition becomes False, the loop stops. It is best used when you do not know beforehand exactly how many times the loop will need to run."
+        },
+        {
+          "heading": "Loop Control Statements",
+          "content": "Python provides special keywords to alter loop execution. The 'break' statement immediately exits the loop. The 'continue' statement skips the rest of the current pass and moves directly to the next repetition."
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Loop",
+          "definition": "A programming structure that repeats a block of code multiple times until a stopping condition is met."
+        },
+        {
+          "term": "Iteration",
+          "definition": "A single round or execution of the instructions inside a loop."
+        },
+        {
+          "term": "Condition",
+          "definition": "An expression that evaluates to either True or False, used to decide whether a loop should keep running."
+        },
+        {
+          "term": "Infinite Loop",
+          "definition": "A loop that never stops running because its condition always remains True."
+        },
+        {
+          "term": "range() Function",
+          "definition": "A built-in Python function that produces a sequence of numbers, commonly used to control how many times a 'for' loop runs."
+        }
+      ],
+      "concept_explanations": [
+        {
+          "concept": "How a 'for' Loop Works",
+          "explanation": "Think of a 'for' loop like reading a shopping list. You look at the first item, buy it, move to the second item, buy it, and keep going until you reach the end of the list. In Python, the loop takes each element from a group of items, assigns it to a variable, executes the inner block of code, and moves to the next element automatically."
+        },
+        {
+          "concept": "How a 'while' Loop Works",
+          "explanation": "Think of a 'while' loop like eating soup with a spoon. You ask yourself: 'Is there still soup in the bowl?' If yes (True), you take a spoonful. You repeat this question before each spoonful. As soon as the bowl is empty (False), you stop eating. In Python, the loop evaluates a condition before each iteration and only runs if the condition is True."
+        },
+        {
+          "concept": "Avoiding Infinite Loops",
+          "explanation": "An infinite loop occurs when the condition of a while loop never becomes False. For example, if you forget to increment a counter variable, the counter stays the same forever, and the loop never ends. To avoid this, always make sure your loop modifies a variable that will eventually make the condition False."
+        }
+      ],
+      "examples": [
+        {
+          "title": "Printing Numbers with a 'for' Loop",
+          "description": "Using 'for i in range(3): print(i)' will print the numbers 0, 1, and 2 on separate lines. The range(3) function generates values from 0 up to, but not including, 3."
+        },
+        {
+          "title": "Counting Down with a 'while' Loop",
+          "description": "Setting 'count = 3' and then writing 'while count > 0: print(count); count = count - 1' prints 3, 2, and 1. The loop stops when count decreases to 0 because the condition 'count > 0' becomes False."
+        }
+      ],
+      "step_by_step": [
+        {
+          "title": "Tracing a Simple 'while' Loop",
+          "steps": [
+            "Step 1: Set a variable 'x = 1'. This is our starting value.",
+            "Step 2: Check the loop condition: Is 'x <= 2'? Since 1 is less than 2, the condition is True.",
+            "Step 3: Enter the loop body: Run 'print(x)', which displays 1 on the screen.",
+            "Step 4: Update the variable: Execute 'x = x + 1', which changes x from 1 to 2.",
+            "Step 5: Return to the condition: Is 'x <= 2'? Since 2 is equal to 2, the condition is still True.",
+            "Step 6: Run 'print(x)' again, displaying 2 on the screen.",
+            "Step 7: Update the variable: 'x = x + 1' now changes x to 3.",
+            "Step 8: Check the condition again: Is 'x <= 2'? Since 3 is greater than 2, the condition is False.",
+            "Step 9: Exit the loop and continue with any code that follows."
+          ]
+        }
+      ],
+      "mcqs": [
+        {
+          "question": "Which Python keyword is used to create a loop that iterates over a sequence?",
+          "options": [
+            "loop",
+            "for",
+            "repeat",
+            "iterate"
+          ],
+          "correct_option": "B",
+          "explanation": "The 'for' keyword is used in Python to iterate over a sequence of items, such as a list or a range of numbers."
+        },
+        {
+          "question": "What will range(4) produce when used in a 'for' loop?",
+          "options": [
+            "1, 2, 3, 4",
+            "0, 1, 2, 3, 4",
+            "0, 1, 2, 3",
+            "1, 2, 3"
+          ],
+          "correct_option": "C",
+          "explanation": "In Python, range(n) starts at 0 by default and stops one step before n, so range(4) generates 0, 1, 2, and 3."
+        },
+        {
+          "question": "When does a 'while' loop stop executing?",
+          "options": [
+            "When its test condition becomes False",
+            "After exactly 10 iterations",
+            "When its test condition becomes True",
+            "When the range function finishes"
+          ],
+          "correct_option": "A",
+          "explanation": "A 'while' loop runs as long as its condition is True; it stops as soon as that condition evaluates to False."
+        },
+        {
+          "question": "Which statement is used to immediately stop and exit a loop in Python?",
+          "options": [
+            "stop",
+            "exit",
+            "continue",
+            "break"
+          ],
+          "correct_option": "D",
+          "explanation": "The 'break' keyword immediately terminates the current loop and resumes execution at the next statement after the loop."
+        },
+        {
+          "question": "What is the primary danger of forgetting to update the loop variable in a 'while' loop?",
+          "options": [
+            "A syntax error will prevent the program from running",
+            "The computer will run an infinite loop that does not stop",
+            "The loop will turn automatically into a for loop",
+            "Python will delete the variable"
+          ],
+          "correct_option": "B",
+          "explanation": "If the variable controlling the condition is never updated, the condition remains True forever, resulting in an infinite loop."
+        }
+      ],
+      "descriptive_questions": [
+        {
+          "question": "What is the main difference between a 'for' loop and a 'while' loop in Python?",
+          "answer": "A 'for' loop is used when you want to iterate over a known sequence or repeat a block of code a specific number of times. In contrast, a 'while' loop is condition-based; it repeats as long as a specified condition remains True and is ideal when you do not know in advance how many times the loop must execute."
+        },
+        {
+          "question": "Explain what an infinite loop is and how a programmer can prevent it in a 'while' loop.",
+          "answer": "An infinite loop is a loop that continues running forever because its condition never evaluates to False. A programmer can prevent this by ensuring that the loop body includes an update step (such as incrementing or decrementing a counter variable) that will eventually cause the condition to become False."
+        },
+        {
+          "question": "How does the 'range()' function work when used inside a Python 'for' loop?",
+          "answer": "The 'range()' function generates a sequence of integers. When passed a single number like 'range(5)', it starts at 0 and goes up to 4 (five numbers total). In a 'for' loop, the loop variable takes each number from this sequence one at a time, allowing the loop body to execute once for every number."
+        }
+      ],
+      "revision_points": [
+        "A loop repeats a block of instructions automatically, saving time and code.",
+        "Python has two main loop types: the 'for' loop and the 'while' loop.",
+        "Use a 'for' loop when repeating over a collection or known number of steps.",
+        "Use a 'while' loop when repeating until a specific condition becomes False.",
+        "The range(n) function starts at 0 and ends at n - 1.",
+        "Always update your loop variable in a 'while' loop to prevent an infinite loop.",
+        "The 'break' keyword stops a loop completely, while 'continue' skips to the next repetition."
+      ]
+    },
+    "advanced": {
+      "introduction": "In programming, we often need to repeat a specific task multiple times. Imagine having to write a line of code a hundred times just to print numbers from 1 to 100. That would be slow and tiring. In Python, loops solve this problem by automatically repeating a block of instructions as many times as needed. Think of a loop like a music player set to repeat a song or doing jumping jacks until a timer rings. Python provides two primary loop types: the for loop, which repeats actions across a set sequence of items, and the while loop, which repeats actions as long as a specific condition remains true. Understanding loops is a fundamental step in learning how to write smart, efficient code.",
+      "study_notes": [
+        {
+          "heading": "What is a Loop?",
+          "content": "A loop is a programming tool that runs a block of code repeatedly. Instead of copying and pasting the same code over and over, you write it once inside a loop. The loop handles the repetition automatically, saving time and keeping your code neat."
+        },
+        {
+          "heading": "The 'for' Loop in Python",
+          "content": "A 'for' loop is used when you know in advance how many times you want to repeat something, or when you want to visit every item in a collection (like a list of words or a sequence of numbers). Python's range() function is frequently used with 'for' loops to generate numbers to count through."
+        },
+        {
+          "heading": "The 'while' Loop in Python",
+          "content": "A 'while' loop keeps running as long as a certain condition evaluates to True. Before each repetition, Python checks the condition. If it is True, the code inside runs. If it becomes False, the loop stops. Because it depends on a condition, you must ensure something changes inside the loop so it can eventually stop."
+        },
+        {
+          "heading": "Loop Safety: Avoiding Infinite Loops",
+          "content": "An infinite loop occurs when a loop never stops running because its stopping condition is never reached. This commonly happens in 'while' loops if you forget to update the counter variable. Always ensure your loop has a clear, reachable endpoint."
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Loop",
+          "definition": "A control structure in programming used to execute a block of code multiple times."
+        },
+        {
+          "term": "Iteration",
+          "definition": "A single pass or one complete cycle through the block of code inside a loop."
+        },
+        {
+          "term": "for loop",
+          "definition": "A loop statement that iterates over the items of any sequence, such as a list or a range of numbers."
+        },
+        {
+          "term": "while loop",
+          "definition": "A loop statement that continues to execute its block of code as long as a specified test condition remains True."
+        },
+        {
+          "term": "range() function",
+          "definition": "A built-in Python function that generates a sequence of numbers, commonly used to specify how many times a 'for' loop should run."
+        },
+        {
+          "term": "Infinite Loop",
+          "definition": "A loop that repeats endlessly because its stopping condition never becomes False."
+        }
+      ],
+      "concept_explanations": [
+        {
+          "concept": "How a 'for' Loop Works",
+          "explanation": "Imagine you have a stack of books and you want to place a sticker on each one. You pick up the first book, stick the sticker, move to the second book, and repeat until the stack is empty. A 'for' loop works the same way: it takes items from a collection one at a time, assigns the item to a temporary variable, runs your code with that variable, and automatically stops when no items are left."
+        },
+        {
+          "concept": "How a 'while' Loop Works",
+          "explanation": "Think of filling a bucket with water from a tap. You keep the tap running *while* the bucket is not full. Every few seconds, you check if the water has reached the top. As soon as it is full, you turn off the tap. In Python, a 'while' loop checks a condition first; if it is True, it runs the code inside, and then checks the condition again. It repeats this until the condition becomes False."
+        },
+        {
+          "concept": "Indentation in Loops",
+          "explanation": "Python uses indentation (spaces at the start of a line) to know which lines of code belong inside the loop. Any line that is pushed inward (usually by 4 spaces) after the loop statement is considered part of the loop body and will repeat. Lines that return to the original left margin run only after the loop finishes."
+        }
+      ],
+      "examples": [
+        {
+          "title": "Using a 'for' Loop to Count",
+          "description": "Code: \nfor number in range(1, 4):\n    print(number)\n\nExplanation: The range(1, 4) produces numbers starting at 1 and ending before 4 (so 1, 2, and 3). In the first pass, 'number' is 1, so it prints 1. In the second, 'number' is 2, so it prints 2. In the third, 'number' is 3, so it prints 3. The loop then finishes."
+        },
+        {
+          "title": "Using a 'while' Loop to Count Down",
+          "description": "Code:\ncount = 3\nwhile count > 0:\n    print(count)\n    count = count - 1\nprint('Go!')\n\nExplanation: We start with count = 3. Because 3 > 0 is True, it prints 3 and subtracts 1 (count is now 2). It checks again: 2 > 0 is True, so it prints 2 and subtracts 1 (count is now 1). Then 1 > 0 is True, so it prints 1 and count becomes 0. Finally, 0 > 0 is False, so the loop ends, and Python prints 'Go!'."
+        }
+      ],
+      "step_by_step": [
+        {
+          "title": "Writing Your First 'while' Loop",
+          "steps": [
+            "Step 1: Create a starting variable (often called a counter) before the loop, for example: counter = 1.",
+            "Step 2: Write the 'while' keyword followed by your condition and a colon, for example: while counter <= 3:.",
+            "Step 3: On the next line, press Tab or add 4 spaces to indent, then write the action you want to repeat, such as: print(counter).",
+            "Step 4: Still indented, update the counter variable so the loop can eventually stop, for example: counter = counter + 1.",
+            "Step 5: Run your code and observe the program repeating the steps until the condition becomes False."
+          ]
+        }
+      ],
+      "mcqs": [
+        {
+          "question": "What will the code 'for i in range(3): print(i)' output to the screen?",
+          "options": [
+            "0, 1, 2 on separate lines",
+            "1, 2, 3 on separate lines",
+            "0, 1, 2, 3 on separate lines",
+            "3, 3, 3 on separate lines"
+          ],
+          "correct_option": "A",
+          "explanation": "In Python, range(3) starts counting by default at 0 and stops just before reaching 3, generating the values 0, 1, and 2."
+        },
+        {
+          "question": "Which loop is best to use when you already know the exact number of times you need to repeat a task?",
+          "options": [
+            "A while loop",
+            "A for loop",
+            "An infinite loop",
+            "An if statement"
+          ],
+          "correct_option": "B",
+          "explanation": "A 'for' loop is designed to iterate through a predefined sequence or range, making it ideal when the number of repetitions is known in advance."
+        },
+        {
+          "question": "What happens if the condition in a 'while' loop never turns False?",
+          "options": [
+            "The computer shuts down immediately.",
+            "Python automatically changes the condition to False after 10 tries.",
+            "The loop runs endlessly, creating an infinite loop.",
+            "The program skips the loop without running any code inside."
+          ],
+          "correct_option": "C",
+          "explanation": "A 'while' loop only stops when its condition evaluates to False. If it stays True forever, the loop will never stop on its own, which is called an infinite loop."
+        },
+        {
+          "question": "How does Python determine which lines of code belong inside a loop?",
+          "options": [
+            "By placing curly braces { } around the code",
+            "By indenting the lines with spaces",
+            "By ending every line with a semicolon ;",
+            "By writing the word 'end' after the loop"
+          ],
+          "correct_option": "B",
+          "explanation": "Python uses indentation (blank spaces at the beginning of lines) to group statements together into blocks, such as the body of a loop."
+        },
+        {
+          "question": "Consider this code:\n\nx = 5\nwhile x < 5:\n    print(x)\n\nWhat does this program print?",
+          "options": [
+            "It prints 5 once.",
+            "It prints 0 through 4.",
+            "It prints nothing at all.",
+            "It produces an error message."
+          ],
+          "correct_option": "C",
+          "explanation": "Before running the loop body, Python tests the condition 'x < 5'. Since x is 5, 5 < 5 is False right from the beginning, so the body is never executed."
+        }
+      ],
+      "descriptive_questions": [
+        {
+          "question": "What is the primary difference between a 'for' loop and a 'while' loop in Python?",
+          "answer": "The main difference lies in how they decide when to stop. A 'for' loop is generally used for definite iteration: it runs through a set collection of items (such as elements in a list or numbers generated by range()) and stops automatically when it reaches the end of the collection. A 'while' loop is used for conditional iteration: it keeps running as long as a given condition remains True, and stops only when that condition evaluates to False. For example, use a 'for' loop to print numbers 1 to 5, and use a 'while' loop to keep asking a user for a password until they enter the correct one."
+        },
+        {
+          "question": "Explain what an infinite loop is, why it occurs, and how a beginner can prevent it.",
+          "answer": "An infinite loop is a loop that keeps repeating forever because its stopping condition is never met. In Python, this most commonly occurs in 'while' loops when the programmer forgets to update the loop control variable inside the loop body, or when the condition is set up in a way that can never become False (e.g., 'while True:' without an exit). To prevent infinite loops, always make sure that: (1) you have a variable that changes value during each iteration (like 'count = count + 1'), and (2) that change moves the variable closer to making the loop condition False."
+        },
+        {
+          "question": "Write a short Python code snippet using a 'for' loop that prints the numbers 1, 2, 3, 4, 5, and explain how range() is used in it.",
+          "answer": "Here is the code snippet:\n\nfor number in range(1, 6):\n    print(number)\n\nExplanation: The range() function is used here with two arguments: range(start, stop). The first number, 1, indicates the starting value (inclusive). The second number, 6, indicates the stopping point (exclusive), meaning Python will stop right before reaching 6. Therefore, range(1, 6) produces the sequence 1, 2, 3, 4, 5. During each iteration, the loop assigns the next number from that sequence to the variable 'number' and prints it to the screen."
+        }
+      ],
+      "revision_points": [
+        "A loop repeats a block of code multiple times, eliminating repetitive lines.",
+        "Python uses indentation (usually 4 spaces) to define which code belongs inside a loop.",
+        "A 'for' loop is best when you know how many times to repeat or want to go through a sequence.",
+        "range(start, stop) starts at 'start' and stops one integer before 'stop'.",
+        "range(n) starts at 0 and produces n numbers (ending at n - 1).",
+        "A 'while' loop repeats as long as its test condition remains True.",
+        "Always update your loop variable inside a 'while' loop to avoid an infinite loop."
+      ]
+    }
+  }
+}

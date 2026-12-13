@@ -1,0 +1,22 @@
+# Python virtual environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local secrets and machine-specific configuration
+.env
+.env.*
+!.env.example
+storage_config.json
+.streamlit/secrets.toml
+
+# OS / editor debris
+.DS_Store
+__MACOSX/
+*.swp
+
+# User-generated material (created by the app)
+generated_materials/*.pdf
+generated_materials/*.json

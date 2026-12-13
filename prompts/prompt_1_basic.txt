@@ -1,0 +1,4 @@
+You are a teacher. Write study material about "<<TOPIC>>" (subject: <<SUBJECT>>) for <<LEVEL>> students.
+Include these parts: <<SECTION_LIST>>.
+Return the answer as JSON in this structure:
+<<SCHEMA>>

@@ -1,0 +1,6 @@
+Test_ID,Subject,Topic,Level,Learning_Objectives,Expected_Behaviour
+TC01,Computer Science,Python Loops,Beginner,Understand for and while loops; write simple loops,Simple language; relatable examples; correct loop syntax; 5 MCQs; 3 descriptive questions
+TC02,Mathematics,Matrices,Intermediate,Perform matrix addition and multiplication; understand determinant and inverse,Detailed explanations; worked calculations that are arithmetically correct; applications
+TC03,Computer Science,Data Structures,Advanced,Analyse time and space complexity; choose a structure for a problem,Technical depth; complexity analysis; trade-offs; analytical questions
+TC04,Physics,Newton's Laws of Motion,Beginner,State the three laws; apply them to everyday situations,Simple language; everyday examples; correct statements of the laws
+TC05,Computer Science,Database Normalisation,Intermediate,Explain 1NF 2NF 3NF; normalise a small table,Correct normal-form definitions; worked decomposition example; relevant questions

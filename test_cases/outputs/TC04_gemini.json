@@ -1,0 +1,158 @@
+{
+  "introduction": "Sir Isaac Newton formulated three fundamental laws of motion in 1687 that describe how objects move and interact. These laws explain why objects stay still, why they speed up or slow down, and what happens when two objects push or pull against each other. Understanding Newton's laws does not require advanced mathematics at this level; the concepts are visible all around us in daily life, from riding in a car to kicking a football. Together, these three rules form the foundation of classical mechanics and provide a clear framework for predicting how physical objects behave under the influence of forces.",
+  "study_notes": [
+    {
+      "heading": "Newton's First Law of Motion",
+      "content": "Newton's First Law states that an object at rest will remain at rest, and an object moving at a constant velocity will continue moving at that same speed and in the same straight line, unless acted upon by an unbalanced external force. This tendency of objects to resist any change in their state of motion is called inertia. If total forces are balanced (net force equals zero), there is no change in motion."
+    },
+    {
+      "heading": "Newton's Second Law of Motion",
+      "content": "Newton's Second Law explains what happens when an unbalanced force acts on an object. It states that the acceleration of an object is directly proportional to the net force applied to it and inversely proportional to its mass. Mathematically, this is written as Force = mass \u00d7 acceleration (F = m \u00d7 a). A larger force produces greater acceleration, while a heavier mass requires more force to achieve the same acceleration."
+    },
+    {
+      "heading": "Newton's Third Law of Motion",
+      "content": "Newton's Third Law states that for every action, there is an equal and opposite reaction. Whenever one object exerts a force on a second object, the second object exerts an equal force in the opposite direction on the first object. Crucially, these two forces act on two different objects, which is why they do not cancel each other out."
+    }
+  ],
+  "definitions": [
+    {
+      "term": "Force",
+      "definition": "A push or pull exerted on an object that can cause it to change its speed, direction, or shape. It is measured in Newtons (N)."
+    },
+    {
+      "term": "Inertia",
+      "definition": "The natural tendency of an object to resist changes in its state of motion or rest."
+    },
+    {
+      "term": "Mass",
+      "definition": "A measure of the amount of matter in an object, usually measured in kilograms (kg). Mass also quantifies an object's inertia."
+    },
+    {
+      "term": "Acceleration",
+      "definition": "The rate at which an object changes its velocity (speeding up, slowing down, or changing direction) over time."
+    },
+    {
+      "term": "Net Force",
+      "definition": "The overall or combined force acting on an object after all individual forces are added together."
+    }
+  ],
+  "concept_explanations": [
+    {
+      "concept": "Understanding Inertia (First Law)",
+      "explanation": "Inertia is not a force; it is a property that every physical object possesses simply because it has mass. An object with more mass has more inertia, meaning it is harder to start moving or stop moving. In everyday life, friction and air resistance usually act as the unbalanced forces that slow things down, which is why objects on Earth do not slide forever."
+    },
+    {
+      "concept": "The Relationship Between Force, Mass, and Acceleration (Second Law)",
+      "explanation": "The formula F = m \u00d7 a shows a cause-and-effect relationship. Force is the cause, and acceleration is the result. If you push a shopping cart with a certain force, it accelerates. If you fill the cart with heavy groceries (increasing mass) and want it to speed up at the same rate, you must push with significantly more force."
+    },
+    {
+      "concept": "Action-Reaction Pairs (Third Law)",
+      "explanation": "Forces always occur in pairs. You cannot touch something without it touching you back. When you push against a wall, the wall pushes back against your hands with the exact same amount of force. Because action and reaction forces act on different bodies (one on the wall, one on you), they do not cancel each other out."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Passenger in a Braking Bus (First Law)",
+      "description": "When a moving bus suddenly steps on the brakes, the passengers lurch forward. The bus slows down due to the brakes, but the passengers' bodies continue moving forward at the original speed because of inertia, until held back by seatbelts or handrails."
+    },
+    {
+      "title": "Pushing an Empty vs. Loaded Wheelbarrow (Second Law)",
+      "description": "An empty wheelbarrow accelerates easily with a gentle push because its mass is small. When loaded with heavy soil, pushing with the exact same force results in much slower acceleration because the mass is greater."
+    },
+    {
+      "title": "Swimming or Rowing a Boat (Third Law)",
+      "description": "To move forward in water, a swimmer pushes water backward with their hands and feet. In response, the water exerts an equal and opposite forward force on the swimmer, propelling them through the pool."
+    }
+  ],
+  "step_by_step": [
+    {
+      "title": "Calculating Force Using Newton's Second Law",
+      "steps": [
+        "Step 1: Identify the given mass (m) of the object in kilograms (e.g., m = 5 kg).",
+        "Step 2: Identify the desired acceleration (a) in metres per second squared (e.g., a = 2 m/s\u00b2).",
+        "Step 3: State the formula from Newton's Second Law: F = m \u00d7 a.",
+        "Step 4: Substitute the values into the formula: F = 5 kg \u00d7 2 m/s\u00b2.",
+        "Step 5: Calculate the final result and include the unit: F = 10 N (Newtons)."
+      ]
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "According to Newton's First Law, what causes a sliding hockey puck to eventually slow down on ordinary ice?",
+      "options": [
+        "Its natural desire to come to rest",
+        "An unbalanced force of friction acting against its motion",
+        "A lack of forward force keeping it moving",
+        "Its inertia pushing it to a stop"
+      ],
+      "correct_option": "B",
+      "explanation": "An object in motion continues moving unless acted upon by an external force. Friction between the puck and the ice is the external unbalanced force that slows it down."
+    },
+    {
+      "question": "Which physical property determines how much inertia an object has?",
+      "options": [
+        "Mass",
+        "Volume",
+        "Speed",
+        "Weight"
+      ],
+      "correct_option": "A",
+      "explanation": "Mass is the direct measure of an object's inertia. Greater mass means greater resistance to changes in motion."
+    },
+    {
+      "question": "If you double the net force applied to an object of fixed mass, what happens to its acceleration?",
+      "options": [
+        "It stays the same",
+        "It is cut in half",
+        "It doubles",
+        "It quadruples"
+      ],
+      "correct_option": "C",
+      "explanation": "According to F = m \u00d7 a, acceleration is directly proportional to net force. Doubling the force doubles the acceleration."
+    },
+    {
+      "question": "When a bird flaps its wings downward against the air, what pushes the bird upward?",
+      "options": [
+        "The bird's internal muscular energy",
+        "The air pushing upward on the wings with an equal force",
+        "Gravity pulling the surrounding air down",
+        "A decrease in the bird's total mass"
+      ],
+      "correct_option": "B",
+      "explanation": "By Newton's Third Law, when the wings push air downward (action), the air pushes the wings upward with an equal and opposite force (reaction)."
+    },
+    {
+      "question": "Why do the action and reaction forces described in Newton's Third Law not cancel each other out?",
+      "options": [
+        "One force occurs slightly after the other",
+        "They act in the same direction",
+        "They act on two different objects",
+        "The reaction force is always slightly smaller"
+      ],
+      "correct_option": "C",
+      "explanation": "Forces only cancel if they are equal and opposite and act on the same object. Action and reaction forces act on two entirely distinct bodies."
+    }
+  ],
+  "descriptive_questions": [
+    {
+      "question": "State Newton's First Law of Motion and explain why wearing a seatbelt in a car is an everyday application of this law.",
+      "answer": "Newton's First Law states that an object remains at rest or continues to move at a constant velocity unless acted upon by an unbalanced external force. When you ride in a car moving at 60 km/h, your body moves at that same speed. If the car brakes abruptly, an external braking force acts on the car to stop it, but not directly on you. Due to inertia, your body tends to keep moving forward at 60 km/h. A seatbelt provides the necessary external force across your chest and lap to stop your forward motion safely, preventing you from colliding with the dashboard or windscreen."
+    },
+    {
+      "question": "State Newton's Second Law of Motion as an equation, name each term with its standard unit, and explain what happens to acceleration if mass increases while force stays constant.",
+      "answer": "Newton's Second Law is written as F = m \u00d7 a, where 'F' is the net force measured in Newtons (N), 'm' is the mass measured in kilograms (kg), and 'a' is the acceleration measured in metres per second squared (m/s\u00b2). If the force applied to an object remains constant but the mass increases, the acceleration decreases. This is because acceleration is inversely proportional to mass (a = F / m); a heavier object has more inertia, so the same push results in a smaller rate of speed increase."
+    },
+    {
+      "question": "State Newton's Third Law of Motion and identify the action and reaction forces involved when a person jumps off the ground.",
+      "answer": "Newton's Third Law states that for every action, there is an equal and opposite reaction. When a person jumps, their legs push down against the Earth (the action force). Simultaneously, the Earth pushes upward against the person's feet with an equal amount of force in the opposite direction (the reaction force). This upward push from the ground accelerates the person into the air."
+    }
+  ],
+  "revision_points": [
+    "Newton's First Law (Law of Inertia): Objects keep doing what they are doing unless an unbalanced force interferes.",
+    "Inertia depends solely on mass; heavier objects are harder to start or stop moving.",
+    "Newton's Second Law: Force = mass \u00d7 acceleration (F = m \u00d7 a).",
+    "More force means more acceleration; more mass means less acceleration for the same force.",
+    "Newton's Third Law: Every action force has an equal and opposite reaction force.",
+    "Action-reaction pairs never cancel each other out because they act on different objects."
+  ]
+}

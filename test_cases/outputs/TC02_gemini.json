@@ -1,0 +1,179 @@
+{
+  "introduction": "A matrix is a rectangular array of numbers, symbols, or expressions arranged in rows and columns. Matrices serve as fundamental mathematical tools used to represent and solve systems of linear equations, transform geometric objects, and model data relationships. In this unit, we explore core matrix operations\u2014specifically matrix addition, scalar multiplication, and matrix multiplication\u2014alongside fundamental matrix properties including the determinant and matrix inverse. Mastering these algebraic operations and foundational concepts enables students to analyze multi-variable systems effectively, laying the groundwork for advanced linear algebra, computer graphics, optimization, and data science.",
+  "study_notes": [
+    {
+      "heading": "Matrix Dimension and Element Notation",
+      "content": "A matrix with m rows and n columns has dimension or order m \u00d7 n. The entry in row i and column j is denoted as a_ij. Two matrices are equal if and only if they share identical dimensions and all corresponding entries are equal."
+    },
+    {
+      "heading": "Matrix Addition and Scalar Multiplication",
+      "content": "Matrix addition is defined strictly for matrices of identical dimensions (m \u00d7 n). The sum A + B is computed entrywise: (A + B)_ij = a_ij + b_ij. Addition is commutative (A + B = B + A) and associative ((A + B) + C = A + (B + C)). Scalar multiplication involves multiplying every element of a matrix by a real scalar k, yielding (kA)_ij = k * a_ij."
+    },
+    {
+      "heading": "Matrix Multiplication Mechanics and Conformability",
+      "content": "Matrix multiplication AB is defined only if the number of columns in A equals the number of rows in B. If A is of dimension m \u00d7 k and B is of dimension k \u00d7 n, the product C = AB is of dimension m \u00d7 n. Entry c_ij is calculated as the dot product of row i of matrix A and column j of matrix B: c_ij = sum_{r=1}^k (a_ir * b_rj). Matrix multiplication is associative and distributive over addition, but generally non-commutative (AB \u2260 BA)."
+    },
+    {
+      "heading": "The Determinant of a Square Matrix",
+      "content": "The determinant is a scalar value uniquely associated with a square matrix (n \u00d7 n), denoted det(A) or |A|. For a 2 \u00d7 2 matrix [[a, b], [c, d]], det(A) = ad - bc. For a 3 \u00d7 3 matrix, determinants can be computed via cofactor expansion across any row or column. The determinant characterizes geometric volume scaling under linear transformation and determines matrix invertibility."
+    },
+    {
+      "heading": "The Matrix Inverse and Singularity",
+      "content": "An n \u00d7 n square matrix A is invertible (or non-singular) if there exists an n \u00d7 n matrix A^(-1) such that A * A^(-1) = A^(-1) * A = I, where I is the identity matrix. A matrix possesses an inverse if and only if det(A) \u2260 0. If det(A) = 0, the matrix is singular and has no multiplicative inverse."
+    }
+  ],
+  "definitions": [
+    {
+      "term": "Matrix",
+      "definition": "A rectangular array of numbers or expressions arranged in rows and columns."
+    },
+    {
+      "term": "Conformable Matrices",
+      "definition": "Matrices whose dimensions satisfy the operational requirements for a given algebraic operation, such as having equal dimensions for addition or matching inner dimensions for multiplication."
+    },
+    {
+      "term": "Identity Matrix",
+      "definition": "A square matrix with ones on the main diagonal and zeros elsewhere, denoted as I, which acts as the multiplicative identity such that AI = IA = A."
+    },
+    {
+      "term": "Determinant",
+      "definition": "A scalar attribute of a square matrix computed from its elements that indicates whether the matrix is invertible and measures geometric scaling factor."
+    },
+    {
+      "term": "Invertible Matrix",
+      "definition": "A square matrix A for which there exists another matrix A^(-1) such that AA^(-1) = A^(-1)A = I; this occurs precisely when det(A) \u2260 0."
+    },
+    {
+      "term": "Singular Matrix",
+      "definition": "A square matrix that has a determinant equal to zero, implying it does not possess a multiplicative inverse."
+    }
+  ],
+  "concept_explanations": [
+    {
+      "concept": "Condition for Matrix Multiplication vs. Addition",
+      "explanation": "Matrix addition operates on matrices of the exact same size, combining corresponding positions directly. In contrast, matrix multiplication relies on taking inner products between rows of the first matrix and columns of the second matrix. Hence, the number of columns in the leading matrix must match the number of rows in the lagging matrix. If A is m \u00d7 k and B is k \u00d7 n, the product AB is defined with size m \u00d7 n, but the product BA cannot even be formed unless n = m."
+    },
+    {
+      "concept": "Geometric and Algebraic Significance of the Determinant",
+      "explanation": "Algebraically, the determinant reveals whether a square system of linear equations Ax = b has a unique solution. Geometrically, in 2D, the absolute value of the determinant of a 2 \u00d7 2 matrix represents the area of the parallelogram formed by its column vectors; in 3D, it represents the volume of a parallelepiped. If the determinant is zero, the transformation collapses space into a lower dimension (e.g., squashing a plane into a line), meaning information is lost and the transformation cannot be uniquely reversed."
+    },
+    {
+      "concept": "The Matrix Inverse Formula for 2 \u00d7 2 Matrices",
+      "explanation": "For a 2 \u00d7 2 matrix A = [[a, b], [c, d]], the inverse is computed using the adjugate matrix divided by the determinant: A^(-1) = (1 / det(A)) * [[d, -b], [-c, a]], provided det(A) = ad - bc \u2260 0. The swap of the main diagonal elements (a and d) and the sign reversal of the off-diagonal elements (b and c) systematically cancel cross-terms when multiplied by A, producing the identity matrix [[1, 0], [0, 1]]."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Inventory Value Calculation Using Matrix Multiplication",
+      "description": "A store sells two items, notebooks and pens. Store 1 has 50 notebooks and 100 pens; Store 2 has 30 notebooks and 80 pens. This inventory is represented by matrix S = [[50, 100], [30, 80]]. The selling price per notebook is $3 and per pen is $1.50, written as price vector P = [[3], [1.5]]. To find the total value of inventory at each store, compute product SP: For Store 1: (50 * 3) + (100 * 1.5) = 150 + 150 = $300. For Store 2: (30 * 3) + (80 * 1.5) = 90 + 120 = $210. Resulting vector SP = [[300], [210]]."
+    },
+    {
+      "title": "Evaluating a 2 \u00d7 2 Determinant and Checking Singularity",
+      "description": "Consider the matrix M = [[4, 6], [2, 3]]. Calculating det(M) = (4 * 3) - (6 * 2) = 12 - 12 = 0. Because det(M) = 0, matrix M is singular. Consequently, M does not have an inverse, and the system of equations represented by M cannot be solved uniquely via matrix inversion."
+    }
+  ],
+  "step_by_step": [
+    {
+      "title": "Computing the Inverse of a 2 \u00d7 2 Matrix",
+      "steps": [
+        "Step 1: Write down the given matrix A = [[a, b], [c, d]].",
+        "Step 2: Calculate the determinant: det(A) = ad - bc.",
+        "Step 3: Check whether det(A) = 0. If det(A) = 0, stop; the matrix is singular and has no inverse.",
+        "Step 4: If det(A) \u2260 0, form the adjugate matrix by swapping diagonal elements and negating off-diagonal elements: adj(A) = [[d, -b], [-c, a]].",
+        "Step 5: Multiply each entry of adj(A) by the scalar (1 / det(A)) to obtain A^(-1).",
+        "Step 6: Verify the result by confirming that A * A^(-1) = [[1, 0], [0, 1]]."
+      ]
+    },
+    {
+      "title": "Multiplying Two 2 \u00d7 2 Matrices",
+      "steps": [
+        "Step 1: Confirm dimensions. Let A = [[a11, a12], [a21, a22]] (2 \u00d7 2) and B = [[b11, b12], [b21, b22]] (2 \u00d7 2). Product C = AB will also be 2 \u00d7 2.",
+        "Step 2: Calculate entry c11 by taking the dot product of Row 1 of A and Column 1 of B: c11 = (a11 * b11) + (a12 * b21).",
+        "Step 3: Calculate entry c12 by taking the dot product of Row 1 of A and Column 2 of B: c12 = (a11 * b12) + (a12 * b22).",
+        "Step 4: Calculate entry c21 by taking the dot product of Row 2 of A and Column 1 of B: c21 = (a21 * b11) + (a22 * b21).",
+        "Step 5: Calculate entry c22 by taking the dot product of Row 2 of A and Column 2 of B: c22 = (a21 * b12) + (a22 * b22).",
+        "Step 6: Assemble the resulting matrix C = [[c11, c12], [c21, c22]]."
+      ]
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Given matrix A = [[1, 3], [2, 4]] and matrix B = [[2, 0], [1, 5]], what is the product AB?",
+      "options": [
+        "[[5, 15], [8, 20]]",
+        "[[2, 0], [2, 20]]",
+        "[[5, 8], [15, 20]]",
+        "[[3, 3], [3, 9]]"
+      ],
+      "correct_option": "A",
+      "explanation": "Row 1 dot Column 1: (1)(2) + (3)(1) = 5. Row 1 dot Column 2: (1)(0) + (3)(5) = 15. Row 2 dot Column 1: (2)(2) + (4)(1) = 8. Row 2 dot Column 2: (2)(0) + (4)(5) = 20. Thus, AB = [[5, 15], [8, 20]]. Option B comes from multiplying corresponding entries, which is incorrect for matrix multiplication."
+    },
+    {
+      "question": "Matrix A has dimensions 3 \u00d7 4 and matrix B has dimensions 4 \u00d7 2. Which statement correctly describes their products?",
+      "options": [
+        "Both AB and BA are defined, and both have dimensions 3 \u00d7 2.",
+        "AB is defined with dimensions 3 \u00d7 2, but BA is undefined.",
+        "BA is defined with dimensions 4 \u00d7 4, but AB is undefined.",
+        "Neither AB nor BA is defined because the matrices have different dimensions."
+      ],
+      "correct_option": "B",
+      "explanation": "For AB: A is 3 \u00d7 4 and B is 4 \u00d7 2; the inner dimensions match (4 = 4), yielding a 3 \u00d7 2 matrix. For BA: B is 4 \u00d7 2 and A is 3 \u00d7 4; the inner dimensions (2 and 3) do not match, so BA cannot be computed."
+    },
+    {
+      "question": "What is the determinant of the matrix P = [[5, -2], [3, 4]]?",
+      "options": [
+        "14",
+        "26",
+        "-26",
+        "20"
+      ],
+      "correct_option": "B",
+      "explanation": "For a 2 \u00d7 2 matrix [[a, b], [c, d]], det(P) = ad - bc. Here, a = 5, b = -2, c = 3, d = 4. det(P) = (5)(4) - (-2)(3) = 20 - (-6) = 20 + 6 = 26. Option A results from incorrectly subtracting without accounting for the negative sign (20 - 6 = 14)."
+    },
+    {
+      "question": "For what value of k is the matrix M = [[k, 6], [2, 3]] singular?",
+      "options": [
+        "1",
+        "0",
+        "4",
+        "-4"
+      ],
+      "correct_option": "C",
+      "explanation": "A matrix is singular if its determinant is zero. det(M) = (k)(3) - (6)(2) = 3k - 12. Setting det(M) = 0 gives 3k - 12 = 0, so 3k = 12, which yields k = 4."
+    },
+    {
+      "question": "What is the inverse of the matrix A = [[3, 1], [5, 2]]?",
+      "options": [
+        "[[2, -1], [-5, 3]]",
+        "[[-2, 1], [5, -3]]",
+        "[[3, -1], [-5, 2]]",
+        "[[2, 1], [5, 3]]"
+      ],
+      "correct_option": "A",
+      "explanation": "det(A) = (3)(2) - (1)(5) = 6 - 5 = 1. The formula for the inverse of [[a, b], [c, d]] is (1/det(A)) * [[d, -b], [-c, a]]. Swapping diagonal elements gives 2 and 3; negating off-diagonal elements gives -1 and -5. Since det(A) = 1, A^(-1) = [[2, -1], [-5, 3]]."
+    }
+  ],
+  "descriptive_questions": [
+    {
+      "question": "Explain why matrix multiplication is generally not commutative. Illustrate this concept using two specific 2 \u00d7 2 matrices A and B by calculating AB and BA.",
+      "answer": "Matrix multiplication is not commutative because the product combines the rows of the first matrix with the columns of the second matrix. Changing the order of the factors pairs different rows and columns together, which generally yields completely different numerical entries. \n\nLet A = [[1, 2], [0, 1]] and B = [[2, 0], [3, 1]].\n\nTo compute AB:\nRow 1 of A dot Col 1 of B: (1)(2) + (2)(3) = 2 + 6 = 8\nRow 1 of A dot Col 2 of B: (1)(0) + (2)(1) = 0 + 2 = 2\nRow 2 of A dot Col 1 of B: (0)(2) + (1)(3) = 0 + 3 = 3\nRow 2 of A dot Col 2 of B: (0)(0) + (1)(1) = 0 + 1 = 1\nSo, AB = [[8, 2], [3, 1]].\n\nNow compute BA:\nRow 1 of B dot Col 1 of A: (2)(1) + (0)(0) = 2 + 0 = 2\nRow 1 of B dot Col 2 of A: (2)(2) + (0)(1) = 4 + 0 = 4\nRow 2 of B dot Col 1 of A: (3)(1) + (1)(0) = 3 + 0 = 3\nRow 2 of B dot Col 2 of A: (3)(2) + (1)(1) = 6 + 1 = 7\nSo, BA = [[2, 4], [3, 7]].\n\nSince AB = [[8, 2], [3, 1]] \u2260 BA = [[2, 4], [3, 7]], this clearly demonstrates that AB \u2260 BA in general."
+    },
+    {
+      "question": "Define what it means for a square matrix to be invertible, state the relationship between invertibility and the determinant, and find the inverse of matrix C = [[4, 7], [1, 2]].",
+      "answer": "A square matrix A is invertible if there exists a matrix A^(-1) of the same dimension such that A * A^(-1) = A^(-1) * A = I, where I is the identity matrix. \n\nA square matrix is invertible if and only if its determinant is non-zero (det(A) \u2260 0). If det(A) = 0, the matrix collapses dimensionality and has no inverse (it is singular).\n\nTo find the inverse of C = [[4, 7], [1, 2]]:\n1. Calculate det(C): det(C) = (4)(2) - (7)(1) = 8 - 7 = 1.\n2. Since det(C) = 1 \u2260 0, C is invertible.\n3. Apply the 2 \u00d7 2 inverse formula: C^(-1) = (1 / det(C)) * [[d, -b], [-c, a]].\n   Swapping diagonal entries: 4 and 2 become 2 and 4.\n   Negating off-diagonal entries: 7 and 1 become -7 and -1.\n   adj(C) = [[2, -7], [-1, 4]].\n4. Divide by det(C) = 1:\n   C^(-1) = 1 * [[2, -7], [-1, 4]] = [[2, -7], [-1, 4]].\n\nVerification: C * C^(-1) = [[4(2) + 7(-1), 4(-7) + 7(4)], [1(2) + 2(-1), 1(-7) + 2(4)]] = [[8 - 7, -28 + 28], [2 - 2, -7 + 8]] = [[1, 0], [0, 1]] = I."
+    },
+    {
+      "question": "Describe the requirements for matrix addition compared to matrix multiplication, and compute (2A + B) given A = [[1, -3], [4, 2]] and B = [[0, 5], [-2, 6]].",
+      "answer": "Requirements Comparison:\n- Matrix Addition requires both matrices to have the exact same dimensions (m \u00d7 n). The operation adds corresponding elements pairwise.\n- Matrix Multiplication (AB) does not require identical dimensions; instead, it requires the number of columns of the first matrix A (dimension m \u00d7 k) to equal the number of rows of the second matrix B (dimension k \u00d7 n). The product has dimensions m \u00d7 n.\n\nComputation of 2A + B:\nFirst, compute the scalar multiple 2A by multiplying each element of A by 2:\n2A = 2 * [[1, -3], [4, 2]] = [[2*(1), 2*(-3)], [2*(4), 2*(2)]] = [[2, -6], [8, 4]].\n\nNext, perform entrywise addition with B:\n2A + B = [[2, -6], [8, 4]] + [[0, 5], [-2, 6]]\n= [[2 + 0, -6 + 5], [8 + (-2), 4 + 6]]\n= [[2, -1], [6, 10]].\n\nThe resulting matrix is [[2, -1], [6, 10]]."
+    }
+  ],
+  "revision_points": [
+    "Matrix addition and subtraction require identical dimensions and are executed element by element.",
+    "Matrix multiplication AB is valid only when columns of A equal rows of B; the resulting matrix has rows of A and columns of B.",
+    "Matrix multiplication is generally non-commutative (AB \u2260 BA), although it is associative (A(BC) = (AB)C).",
+    "The determinant of a 2 \u00d7 2 matrix [[a, b], [c, d]] is calculated as ad - bc.",
+    "A matrix is singular if its determinant is 0; it is non-singular (invertible) if its determinant is non-zero.",
+    "The inverse of a 2 \u00d7 2 matrix is given by (1 / (ad - bc)) * [[d, -b], [-c, a]].",
+    "Multiplying a matrix by its inverse yields the identity matrix: A * A^(-1) = A^(-1) * A = I."
+  ]
+}

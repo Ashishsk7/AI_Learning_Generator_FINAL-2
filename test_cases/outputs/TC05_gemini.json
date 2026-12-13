@@ -1,0 +1,168 @@
+{
+  "introduction": "Database normalisation is a systematic approach to organising data in a relational database. Developed by Edgar F. Codd, normalisation reorganises database schemas to minimise data redundancy and avoid modification anomalies (insertion, update, and deletion anomalies). The process involves decomposing an unnormalised relation into smaller, well-structured tables according to formal rules known as Normal Forms. At an intermediate level, mastering First Normal Form (1NF), Second Normal Form (2NF), and Third Normal Form (3NF) is essential. These three normal forms rely heavily on functional dependencies and candidate keys, ensuring that data relationships are logically sound and that every non-key attribute depends directly and entirely on the primary key.",
+  "study_notes": [
+    {
+      "heading": "Database Anomalies and the Motivation for Normalisation",
+      "content": "Poorly designed relational schemas suffer from three major anomalies: insertion anomaly (inability to add data without introducing unrelated null or dummy attributes), update anomaly (inconsistency resulting from modifying redundant data in some rows but not others), and deletion anomaly (unintended loss of critical data when a record is removed). Normalisation restructures tables to eliminate these anomalies by ensuring each table represents a single concept or entity."
+    },
+    {
+      "heading": "Functional Dependency and Candidate Keys",
+      "content": "A functional dependency X -> Y means that attribute set X uniquely determines the value of attribute set Y. A candidate key is a minimal set of attributes that uniquely identifies a tuple in a relation. Identifying all candidate keys and non-prime attributes (attributes not part of any candidate key) is the prerequisite step before evaluating whether a relation satisfies 2NF or 3NF."
+    },
+    {
+      "heading": "The Progression: 1NF to 2NF to 3NF",
+      "content": "A relation is in 1NF if all column values are atomic (no repeating groups, multi-valued attributes, or nested tables) and a primary key is identified. A 1NF relation reaches 2NF if it contains no partial dependencies\u2014every non-prime attribute must depend on the entire candidate key, not just a subset of a composite key. A 2NF relation reaches 3NF if it contains no transitive dependencies\u2014non-prime attributes must depend only on candidate keys and not on other non-prime attributes."
+    },
+    {
+      "heading": "Lossless Decomposition and Dependency Preservation",
+      "content": "When decomposing a relation into smaller relations during normalisation, two mathematical properties must be preserved: lossless-join decomposition (rejoining the decomposed tables using a natural join reproduces the original relation without spurious tuples) and dependency preservation (all functional dependencies can be enforced using keys of individual tables without requiring cross-table joins)."
+    }
+  ],
+  "definitions": [
+    {
+      "term": "First Normal Form (1NF)",
+      "definition": "A property of a relation where every attribute contains only atomic (indivisible) values, each record is unique, and there are no repeating groups or composite attributes."
+    },
+    {
+      "term": "Second Normal Form (2NF)",
+      "definition": "A relation is in 2NF if it is in 1NF and contains no partial functional dependencies, meaning no non-prime attribute is functionally dependent on a proper subset of any candidate key."
+    },
+    {
+      "term": "Third Normal Form (3NF)",
+      "definition": "A relation is in 3NF if it is in 2NF and has no transitive dependencies, meaning no non-prime attribute functionally depends on another non-prime attribute."
+    },
+    {
+      "term": "Functional Dependency (FD)",
+      "definition": "A constraint between two sets of attributes X and Y in a relation, denoted X -> Y, stating that whenever two tuples agree on values for X, they must also agree on values for Y."
+    },
+    {
+      "term": "Partial Dependency",
+      "definition": "A condition occurring when a non-prime attribute depends on only a portion of a composite candidate key rather than the complete key."
+    },
+    {
+      "term": "Transitive Dependency",
+      "definition": "An indirect functional dependency where attribute X determines Y, and Y determines Z (X -> Y and Y -> Z), causing X to functionally determine Z via Y."
+    }
+  ],
+  "concept_explanations": [
+    {
+      "concept": "Atomic Values and 1NF",
+      "explanation": "In 1NF, every attribute must hold a single value from the defined domain for each row. If a column contains multiple values (such as a comma-separated list of phone numbers or skills), it violates 1NF. To fix this, multi-valued attributes are expanded into separate rows or moved to a related child table with a foreign key referencing the parent entity."
+    },
+    {
+      "concept": "Partial Dependency and 2NF",
+      "explanation": "2NF is primarily concerned with tables that have composite primary keys (keys made of two or more attributes). If a non-key attribute depends on just one attribute of that composite key, a partial dependency exists. To achieve 2NF, remove the partially dependent attribute along with the key component it depends on into a separate table, leaving the full composite key to govern attributes that truly require the whole key."
+    },
+    {
+      "concept": "Transitive Dependency and 3NF",
+      "explanation": "Even if all non-prime attributes depend on the complete primary key, one non-prime attribute might determine another. For example, in a relation with primary key StudentID, DepartmentCode might determine DepartmentName. While StudentID determines DepartmentCode, DepartmentName depends on StudentID only through DepartmentCode. In 3NF, the intermediate determinant (DepartmentCode) and its dependent attribute (DepartmentName) are moved to a distinct table."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Converting an Unnormalised Order Log to 1NF",
+      "description": "Consider an unnormalised table: OrderLog(OrderID, CustomerName, ItemsOrdered), where ItemsOrdered stores 'Laptop, Mouse'. This violates 1NF because ItemsOrdered contains multiple values. To achieve 1NF, we split the entries so that each row contains exactly one item: Row 1: (101, 'Alice', 'Laptop') and Row 2: (101, 'Alice', 'Mouse'). The composite key becomes {OrderID, ItemsOrdered}."
+    },
+    {
+      "title": "Decomposing a 1NF Table with Partial Dependency to 2NF",
+      "description": "Given CourseEnrollment(StudentID, CourseID, StudentName, Grade) with composite primary key {StudentID, CourseID}. The dependencies are {StudentID, CourseID} -> Grade, and StudentID -> StudentName. Because StudentName depends on only a subset of the key ({StudentID}), this violates 2NF. Decomposing yields two tables: Student(StudentID, StudentName), where StudentID is the primary key, and Enrollment(StudentID, CourseID, Grade), where {StudentID, CourseID} is the composite primary key and StudentID is a foreign key."
+    },
+    {
+      "title": "Eliminating Transitive Dependency for 3NF",
+      "description": "Consider Employee(EmpID, EmpName, DeptCode, DeptName) where EmpID is the primary key. The dependencies are EmpID -> EmpName, EmpID -> DeptCode, and DeptCode -> DeptName. Because DeptCode is not a candidate key and DeptName is a non-prime attribute, DeptCode -> DeptName is a transitive dependency violating 3NF. Decomposition produces: Employee(EmpID, EmpName, DeptCode) with EmpID as primary key, and Department(DeptCode, DeptName) with DeptCode as primary key."
+    }
+  ],
+  "step_by_step": [
+    {
+      "title": "Normalising a Student-Project Table from Unnormalised to 3NF",
+      "steps": [
+        "Step 1: Identify the initial unnormalised schema and data. Suppose we have StudentProjects(StudentID, ProjectID, StudentName, ProjectTitle, SupervisorID, SupervisorName) where a single cell can contain multiple ProjectIDs. Identify repeating groups.",
+        "Step 2: Reach 1NF. Ensure all entries are atomic by flattening repeating groups. Each student-project pair occupies a distinct row. Define the primary key as the composite key {StudentID, ProjectID}.",
+        "Step 3: List all functional dependencies: FD1: {StudentID, ProjectID} -> None (or project completion date if present); FD2: StudentID -> StudentName; FD3: ProjectID -> ProjectTitle, SupervisorID; FD4: SupervisorID -> SupervisorName.",
+        "Step 4: Check for 2NF and eliminate partial dependencies. Non-prime attributes StudentName, ProjectTitle, and SupervisorID depend on only part of the composite key ({StudentID} and {ProjectID} respectively). Decompose into: Student(StudentID, StudentName), Project(ProjectID, ProjectTitle, SupervisorID), and StudentAssignment(StudentID, ProjectID). All tables are now in 2NF.",
+        "Step 5: Check for 3NF and eliminate transitive dependencies. Examine the Project table: ProjectID -> SupervisorID and SupervisorID -> SupervisorName. Since SupervisorID is a non-prime determinant, this is a transitive dependency violating 3NF.",
+        "Step 6: Decompose the Project table: Create Project(ProjectID, ProjectTitle, SupervisorID) and Supervisor(SupervisorID, SupervisorName). The final set of 3NF relations is: Student(StudentID, StudentName), Project(ProjectID, ProjectTitle, SupervisorID), Supervisor(SupervisorID, SupervisorName), and StudentAssignment(StudentID, ProjectID)."
+      ]
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "A table is in First Normal Form (1NF) if and only if it satisfies which of the following conditions?",
+      "options": [
+        "It contains no foreign keys and all attributes are numeric.",
+        "All attribute domains contain only atomic, indivisible values and there are no repeating groups.",
+        "Every non-prime attribute is fully functionally dependent on the primary key.",
+        "There are no transitive dependencies between non-key attributes."
+      ],
+      "correct_option": "B",
+      "explanation": "1NF requires that each column contains atomic values, each row is distinct, and there are no multi-valued attributes or repeating groups. Option C describes 2NF, while Option D describes 3NF."
+    },
+    {
+      "question": "Under what circumstance is a table already in 1NF guaranteed to be in Second Normal Form (2NF)?",
+      "options": [
+        "When every candidate key consists of a single attribute.",
+        "When all attributes in the table are non-prime.",
+        "When the table contains no foreign keys.",
+        "When the primary key consists of two or more attributes."
+      ],
+      "correct_option": "A",
+      "explanation": "Partial dependency requires a non-prime attribute to depend on a proper subset of a composite candidate key. If all candidate keys are single attributes (simple keys), no proper subset can exist, making partial dependencies impossible."
+    },
+    {
+      "question": "Given relation R(A, B, C, D) with primary key {A, B} and functional dependencies {A, B} -> C, {A, B} -> D, and C -> D. What is the highest normal form satisfied by R?",
+      "options": [
+        "Unnormalised (UNF)",
+        "First Normal Form (1NF)",
+        "Second Normal Form (2NF)",
+        "Third Normal Form (3NF)"
+      ],
+      "correct_option": "C",
+      "explanation": "R is in 1NF (atomic values). Both non-prime attributes C and D depend on the full composite key {A, B}, so there are no partial dependencies, satisfying 2NF. However, C -> D is a transitive dependency between non-prime attributes, violating 3NF. Thus, 2NF is the highest normal form satisfied."
+    },
+    {
+      "question": "Which anomaly occurs when deleting a row that stores a student's enrolment details inadvertently destroys the only record of the course name and instructor?",
+      "options": [
+        "Insertion anomaly",
+        "Update anomaly",
+        "Deletion anomaly",
+        "Modification anomaly"
+      ],
+      "correct_option": "C",
+      "explanation": "A deletion anomaly occurs when the deletion of certain data unintendedly removes other vital, unrelated information due to poor schema design where multiple facts are stored in a single table."
+    },
+    {
+      "question": "According to the formal definition of 3NF, for every non-trivial functional dependency X -> Y, which condition must hold?",
+      "options": [
+        "X must be a superkey, or Y must be a prime attribute.",
+        "Y must be a candidate key, or X must be a composite key.",
+        "X and Y must both be non-prime attributes.",
+        "X must be a proper subset of Y."
+      ],
+      "correct_option": "A",
+      "explanation": "A relation is in 3NF if for every functional dependency X -> Y, either the dependency is trivial, X is a superkey, or Y is a prime attribute (part of a candidate key). This formal condition prevents transitive dependencies on non-prime attributes."
+    }
+  ],
+  "descriptive_questions": [
+    {
+      "question": "Explain the difference between a partial dependency and a transitive dependency, providing an example schema for each.",
+      "answer": "A partial dependency occurs when a non-prime attribute functionally depends on only a portion (proper subset) of a composite candidate key. For example, in Enrollment(StudentID, CourseID, CourseName), with composite key {StudentID, CourseID}, the dependency CourseID -> CourseName is partial because CourseName relies only on CourseID, violating 2NF.\n\nA transitive dependency occurs when a non-prime attribute depends on another non-prime attribute, creating an indirect dependency on the primary key (X -> Y and Y -> Z, where X is the primary key and Y and Z are non-prime). For example, in Employee(EmpID, DeptCode, DeptBudget), with primary key EmpID, EmpID -> DeptCode and DeptCode -> DeptBudget. Here, DeptBudget depends transitively on EmpID via DeptCode, violating 3NF."
+    },
+    {
+      "question": "Describe the three database modification anomalies (insertion, update, and deletion anomalies) and explain how normalisation resolves them.",
+      "answer": "1. Insertion Anomaly: Occurs when new data cannot be added without inserting unrelated null or dummy values. For example, in a combined Student-Course table, a new course cannot be recorded unless at least one student enrols.\n2. Update Anomaly: Occurs when redundant data is stored across multiple rows. Updating an attribute (such as an instructor's office) in one record requires updating it in every row where it appears; missing one row creates data inconsistency.\n3. Deletion Anomaly: Occurs when deleting a record inadvertently removes other essential information. For instance, deleting the last enrolled student in a course removes all existence of that course from the database.\n\nNormalisation resolves these anomalies by decomposing the unnormalised relation into independent, smaller tables that each represent a single concept or entity, linked via foreign keys."
+    },
+    {
+      "question": "You are given a table Sales(ReceiptID, ItemID, StoreID, ItemPrice, StoreCity, Quantity). The candidate key is {ReceiptID, ItemID}. The functional dependencies are: {ReceiptID, ItemID} -> Quantity; ItemID -> ItemPrice; StoreID -> StoreCity; and ReceiptID -> StoreID. Normalise this table to 3NF, showing each decomposition step.",
+      "answer": "Step 1 - Assess 1NF: Assuming all attributes have atomic values, Sales is in 1NF with primary key {ReceiptID, ItemID}.\n\nStep 2 - Transition to 2NF (Eliminate Partial Dependencies):\nThe non-prime attributes are Quantity, ItemPrice, StoreID, and StoreCity.\n- ItemID -> ItemPrice is a partial dependency because ItemPrice depends on only part of the composite key ({ItemID}).\n- ReceiptID -> StoreID and ReceiptID -> StoreCity are also partial dependencies because they depend solely on {ReceiptID}.\nWe decompose Sales into:\n1. SalesItem(ReceiptID, ItemID, Quantity) [PK: {ReceiptID, ItemID}]\n2. Item(ItemID, ItemPrice) [PK: ItemID]\n3. Receipt(ReceiptID, StoreID, StoreCity) [PK: ReceiptID]\nAll three tables are now in 2NF.\n\nStep 3 - Transition to 3NF (Eliminate Transitive Dependencies):\nExamine Receipt(ReceiptID, StoreID, StoreCity):\nReceiptID -> StoreID and StoreID -> StoreCity. Since StoreCity depends on StoreID (a non-prime attribute), this is a transitive dependency.\nWe decompose Receipt into:\n3a. Receipt(ReceiptID, StoreID) [PK: ReceiptID, FK: StoreID referencing Store]\n3b. Store(StoreID, StoreCity) [PK: StoreID]\n\nFinal 3NF Relations:\n- SalesItem(ReceiptID, ItemID, Quantity)\n- Item(ItemID, ItemPrice)\n- Receipt(ReceiptID, StoreID)\n- Store(StoreID, StoreCity)"
+    }
+  ],
+  "revision_points": [
+    "1NF requires atomic attribute values, unique records, and no repeating groups or nested arrays.",
+    "2NF requires 1NF and no partial dependencies; non-prime attributes must depend on the whole composite key.",
+    "If a table's candidate key is a single attribute (simple key), it automatically satisfies 2NF once it is in 1NF.",
+    "3NF requires 2NF and no transitive dependencies; non-prime attributes must depend only on candidate keys.",
+    "The classic summary for 3NF is that every non-key attribute must depend on 'the key, the whole key, and nothing but the key'.",
+    "Normalisation prevents insertion, update, and deletion anomalies while maintaining lossless-join decomposition.",
+    "Decomposing tables to achieve 3NF ensures that functional dependencies are preserved without introducing spurious tuples."
+  ]
+}
